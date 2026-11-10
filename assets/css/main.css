@@ -69,14 +69,19 @@ main { padding-bottom: 80px; container-type: inline-size; } /* cqw = content wid
 }
 
 /* Projects grid */
+/* Columns by screen width and 5:4 tiles, as on the old site; "dense" packs wide/tall tiles like its masonry */
 .masonry { display: grid; grid-template-columns: repeat(var(--cols), 1fr); grid-auto-flow: dense; gap: 1px; --cols: 4; }
 @media (max-width: 1340px) { .masonry { --cols: 3; } }
 @media (max-width: 988px) { .masonry { --cols: 2; } }
-@media (max-width: 479px) { .masonry { --cols: 1; } .tile-wide { aspect-ratio: 5 / 2; } .tile-tall { grid-row: auto; aspect-ratio: 5 / 4; } }
 @media (min-width: 1800px) { .masonry { --cols: 6; } }
 .tile { position: relative; display: block; aspect-ratio: 5 / 4; overflow: hidden; background: #e7e7e7; }
-.tile-wide { grid-column: span min(2, var(--cols)); aspect-ratio: auto; }
+.tile-wide { grid-column: span 2; aspect-ratio: auto; }
 .tile-tall { grid-row: span 2; aspect-ratio: auto; }
+@media (max-width: 479px) {
+  .masonry { --cols: 1; }
+  .tile-wide { grid-column: auto; aspect-ratio: 5 / 2; }
+  .tile-tall { grid-row: auto; aspect-ratio: 5 / 4; }
+}
 .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease-in-out; }
 .tile-caption {
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
