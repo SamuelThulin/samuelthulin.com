@@ -1,0 +1,11 @@
+{{ define "main" }}
+<div class="masonry">
+  {{ range (where .Pages "Params.hidden" "!=" true).ByWeight }}
+  {{ $tile := .Params.tile }}{{/* "wide" = two columns, "tall" = two rows, as on the old site */}}
+  <a class="tile{{ with $tile }} tile-{{ . }}{{ end }}" href="{{ .RelPermalink }}">
+    {{ with .Params.image }}{{ partial "img.html" (dict "src" . "width" (cond (eq $tile "wide") 1410 705) "height" (cond (eq $tile "tall") 1128 564) "alt" "") }}{{ end }}
+    <span class="tile-caption"><span>{{ .Title }}</span></span>
+  </a>
+  {{ end }}
+</div>
+{{ end }}

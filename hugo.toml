@@ -1,0 +1,68 @@
+baseURL = "/"
+title = "Samuel Thulin"
+relativeURLs = true          # links work from any sub-path or straight from disk
+disableKinds = ["taxonomy", "term", "RSS"]
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+
+# Keep the old WordPress URLs: /projects/<slug>/ and /fr/projects/<slug>/
+[permalinks.page]
+  projects = "/projects/:slug/"
+
+[markup.goldmark.renderer]
+  unsafe = true              # content keeps a few raw <iframe> embeds (SoundCloud, Bandcamp…)
+
+[params]
+  description = "Samuel Thulin – Montreal-based artist, composer, sound designer, educator, and researcher."
+
+[languages.en]
+  languageCode = "en-US"
+  languageName = "English"
+  contentDir = "content/en"
+  weight = 1
+  [languages.en.params]
+    featuredHeading = "featured projets"
+    readMore = "Read more"
+    menuLabel = "Menu"
+  [[languages.en.menus.main]]
+    name = "Projects"
+    pageRef = "/projects"
+    weight = 10
+  [[languages.en.menus.main]]
+    name = "Workshops"
+    pageRef = "/workshops"
+    weight = 20
+  [[languages.en.menus.main]]
+    name = "Media"
+    pageRef = "/media"
+    weight = 30
+  [[languages.en.menus.main]]
+    name = "about"
+    pageRef = "/about"
+    weight = 40
+
+[languages.fr]
+  languageCode = "fr-FR"
+  languageName = "Français"
+  contentDir = "content/fr"
+  weight = 2
+  [languages.fr.params]
+    featuredHeading = "projets en vedette"
+    readMore = "Lire la suite"
+    menuLabel = "Menu"
+  [[languages.fr.menus.main]]
+    name = "Projets"
+    pageRef = "/projects"
+    weight = 10
+  [[languages.fr.menus.main]]
+    name = "Ateliers"
+    pageRef = "/workshops"
+    weight = 20
+  [[languages.fr.menus.main]]
+    name = "Médias"
+    pageRef = "/media"
+    weight = 30
+  [[languages.fr.menus.main]]
+    name = "à propos"
+    pageRef = "/about"
+    weight = 40

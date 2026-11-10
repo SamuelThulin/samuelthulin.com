@@ -1,0 +1,11 @@
+{{/* One past workshop, newest first. The year is prepended to the first paragraph.
+     Year groups alternate left/right, as on the old site. */}}
+{{ $year := .Get "year" }}
+{{ $years := slice }}
+{{ range findRESubmatch `workshop year="(\d+)"` .Page.RawContent -1 }}{{ $years = $years | append (index . 1) }}{{ end }}
+{{ $side := "left" }}
+{{ range $i, $y := $years | uniq }}{{ if eq $y $year }}{{ $side = cond (modBool $i 2) "left" "right" }}{{ end }}{{ end }}
+{{ $html := .Inner | .Page.RenderString (dict "display" "block") }}
+<div class="workshop {{ $side }}">
+{{ replaceRE `^\s*<p>` (printf `<p class="workshop-head">%s. ` $year) $html 1 | safeHTML }}
+</div>

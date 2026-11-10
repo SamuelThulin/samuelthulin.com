@@ -1,0 +1,17 @@
+{{ define "main" }}
+<p class="section-label">{{ site.Params.featuredHeading }}</p>
+<div class="featured">
+  {{ range first 4 (where (where site.RegularPages "Section" "projects") "Params.featured" true).ByDate.Reverse }}
+  <article class="feature">
+    <a class="feature-img" href="{{ .RelPermalink }}">
+      {{ partial "img.html" (dict "src" .Params.image "width" 1210 "height" 423 "alt" "") }}
+      {{ with .Params.imageCredit }}<small class="credit">{{ . }}</small>{{ end }}
+      <span class="hover-overlay" aria-hidden="true"><span class="hover-icon"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></span>
+    </a>
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p>{{ .Summary }}</p>
+    <a class="more" href="{{ .RelPermalink }}">{{ site.Params.readMore }} <span aria-hidden="true">›</span></a>
+  </article>
+  {{ end }}
+</div>
+{{ end }}

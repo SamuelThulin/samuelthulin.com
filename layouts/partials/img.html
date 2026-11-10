@@ -1,0 +1,13 @@
+{{/* Resized image from assets/. Args: src ("/uploads/..."), width, height (optional: crop), alt, class */}}
+{{ $src := .src }}
+{{ with resources.Get (strings.TrimPrefix "/" $src) }}
+  {{ $img := . }}
+  {{ if and $.height (ne .MediaType.SubType "gif") }}
+    {{ $img = .Fill (printf "%dx%d center q80" $.width $.height) }}
+  {{ else if and (gt .Width $.width) (ne .MediaType.SubType "gif") }}
+    {{ $img = .Resize (printf "%dx q82" $.width) }}
+  {{ end }}
+  <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $.alt }}"{{ with $.class }} class="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{ else }}
+  <img src="{{ $src }}" alt="{{ $.alt }}" loading="lazy">
+{{ end }}

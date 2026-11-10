@@ -1,0 +1,12 @@
+{{/* One image per line: /uploads/path.jpg[|alt]. Thumbnails open a lightbox. */}}
+<div class="gallery">
+{{ range split (trim .Inner "\n ") "\n" }}
+  {{ $parts := split (trim . " ") "|" }}
+  {{ $src := index $parts 0 }}
+  {{ $alt := cond (gt (len $parts) 1) (index $parts 1) "" }}
+  {{ with resources.Get (strings.TrimPrefix "/" $src) }}
+    {{ $full := cond (gt .Width 1600) (.Resize "1600x q82") . }}
+    <a href="{{ $full.RelPermalink }}" class="lightbox">{{ partial "img.html" (dict "src" $src "width" 495 "height" 400 "alt" $alt) }}</a>
+  {{ end }}
+{{ end }}
+</div>
