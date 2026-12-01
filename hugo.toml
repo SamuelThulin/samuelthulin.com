@@ -21,7 +21,7 @@ defaultContentLanguageInSubdir = false
   contentDir = "content/en"
   weight = 1
   [languages.en.params]
-    featuredHeading = "featured projets"
+    featuredHeading = "featured projects"
     readMore = "Read more"
     menuLabel = "Menu"
   [[languages.en.menus.main]]
