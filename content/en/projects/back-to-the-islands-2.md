@@ -10,7 +10,7 @@ tile: "wide"
 featured: true
 weight: 5
 ---
-<img src="/uploads/2021/12/Promo2_notext-1500x630.jpg" width="1500" height="630" />
+![](/uploads/2021/12/Promo2_notext-1500x630.jpg)
 
 {{< gallery >}}
 /uploads/2021/12/IMG_8648-2048x1536.jpg
